@@ -43,7 +43,7 @@ export function registerPlayerEvents(player: Player): void {
   });
 
   player.events.on('playerError', async (queue, error, track) => {
-    console.error(`Player error on "${track.title}":`, error);
+    console.error(`Player error in guild ${queue.guild.id} on "${track.title}" (${track.url}):`, error);
     await queueMetadata(queue)
       .channel.send(`⚠️ Couldn't play **${track.title}** — skipping.`)
       .catch(() => {});
@@ -56,6 +56,8 @@ export function registerPlayerEvents(player: Player): void {
   player.events.on('emptyQueue', async (queue) => {
     const meta = queueMetadata(queue);
     await disableNowPlayingMessage(meta);
+    // Insurance against a stop racing a near-finished track; queue.delete()
+    // normally destroys the queue without firing this event.
     if (meta.stopped) return;
     await meta.channel.send('✅ Queue finished.').catch(() => {});
   });
