@@ -6,6 +6,8 @@ import { DefaultExtractors } from '@discord-player/extractor';
 import { getConfig } from './config.js';
 import { commands } from './commands/index.js';
 import { registerPlayerEvents } from './player/events.js';
+import { isPlayerButton } from './player/buttons.js';
+import { handlePlayerButton } from './player/handlers.js';
 
 const config = getConfig();
 const client = new Client({
@@ -28,6 +30,8 @@ client.on(Events.InteractionCreate, async (interaction) => {
       await commandMap.get(interaction.commandName)?.execute(interaction);
     } else if (interaction.isAutocomplete()) {
       await commandMap.get(interaction.commandName)?.autocomplete?.(interaction);
+    } else if (interaction.isButton() && isPlayerButton(interaction.customId)) {
+      await handlePlayerButton(interaction);
     }
   } catch (error) {
     console.error('Interaction error:', error);
