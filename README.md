@@ -52,3 +52,8 @@ npm run typecheck   # tsc --noEmit
 If startup fails citing a missing voice encryption library, `npm install sodium-native`.
 If YouTube playback starts failing after working previously, update the
 extractor: `npm update discord-player-youtubei`.
+
+The `youtube-dl-exec` dependency exists only because the extractor imports it
+unconditionally; the bot streams via youtubei.js and never invokes yt-dlp. The
+Docker image skips its Python check for that reason — if you ever want the
+yt-dlp fallback inside the container, add `python3` to the runtime stage.
