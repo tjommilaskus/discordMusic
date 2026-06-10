@@ -28,6 +28,6 @@ export const nowplaying: Command = {
       embeds: [buildNowPlayingEmbed(trackToInfo(track), queue.tracks.size, repeatModeName(queue.repeatMode))],
       components: buildPlayerButtons(queue.node.isPaused()),
     });
-    meta.nowPlayingMessage = await interaction.fetchReply();
+    meta.nowPlayingMessage = await interaction.fetchReply().catch(() => undefined);
   },
 };
