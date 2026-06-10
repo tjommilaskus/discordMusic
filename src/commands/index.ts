@@ -8,6 +8,10 @@ import { nowplaying } from './nowplaying.js';
 import { queue } from './queue.js';
 import { shuffle } from './shuffle.js';
 import { loop } from './loop.js';
+import { remove } from './remove.js';
+import { move } from './move.js';
+import { jump } from './jump.js';
+import { clear } from './clear.js';
 
 export const commands: Command[] = [
   play,
@@ -19,4 +23,8 @@ export const commands: Command[] = [
   queue,
   shuffle,
   loop,
+  remove,
+  move,
+  jump,
+  clear,
 ];
