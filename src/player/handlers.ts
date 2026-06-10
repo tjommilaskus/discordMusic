@@ -37,6 +37,7 @@ export async function handlePlayerButton(interaction: ButtonInteraction): Promis
     case ButtonIds.stop: {
       const meta = queueMetadata(queue);
       meta.nowPlayingMessage = undefined; // this message gets disabled via update below
+      meta.stopped = true;
       queue.delete();
       await interaction.update({ components: buildPlayerButtons(false, true) });
       await interaction.followUp('⏹️ Stopped and cleared the queue.');
@@ -77,7 +78,7 @@ async function handleQueueView(interaction: ButtonInteraction): Promise<void> {
   const pages = totalQueuePages(tracks.length);
 
   if (interaction.customId.startsWith(ButtonIds.queuePagePrefix)) {
-    const requested = Number(interaction.customId.slice(ButtonIds.queuePagePrefix.length));
+    const requested = Number(interaction.customId.slice(ButtonIds.queuePagePrefix.length)) || 1;
     const page = Math.min(Math.max(requested, 1), pages);
     await interaction.update({
       embeds: [buildQueueEmbed(current, tracks, page)],

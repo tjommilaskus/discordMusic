@@ -7,6 +7,8 @@ import { repeatModeName } from './loop.js';
 export interface QueueMetadata {
   channel: GuildTextBasedChannel;
   nowPlayingMessage?: Message;
+  /** Set when playback was stopped explicitly, to suppress the queue-finished notice. */
+  stopped?: boolean;
 }
 
 export function queueMetadata(queue: GuildQueue): QueueMetadata {
@@ -54,6 +56,7 @@ export function registerPlayerEvents(player: Player): void {
   player.events.on('emptyQueue', async (queue) => {
     const meta = queueMetadata(queue);
     await disableNowPlayingMessage(meta);
+    if (meta.stopped) return;
     await meta.channel.send('✅ Queue finished.').catch(() => {});
   });
 
